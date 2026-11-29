@@ -1,0 +1,108 @@
+/*
+ * LMOS design tokens (Tailwind CSS v4 `@theme`).
+ *
+ * Every colour, font, radius and shadow used by the application is declared
+ * here. Tailwind's default colour palette is intentionally removed
+ * (`--color-*: initial`) so components can only use the tokens below. Do not
+ * add arbitrary values (`bg-[#...]`) in components — add a token instead.
+ *
+ * Contrast: text/background pairings documented in docs/architecture/
+ * DESIGN_SYSTEM.md were checked against WCAG 2.2 AA (>= 4.5:1 for body text).
+ */
+@theme {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Foundation — deep navy used for the navigation chrome. */
+  --color-navy-950: #08121f;
+  --color-navy-900: #0d1a2b;
+  --color-navy-800: #15253b;
+  --color-navy-700: #1f324d;
+  --color-navy-600: #2c4363;
+  --color-navy-300: #a9b7c9; /* text on navy-900: 8.6:1 */
+  --color-navy-400: #7d8ca1; /* secondary text on navy-900: 5.1:1 */
+
+  /* Neutrals — cool-tinted surfaces, borders and text. */
+  --color-neutral-0: #ffffff;
+  --color-neutral-25: #fafbfc;
+  --color-neutral-50: #f4f6f9;
+  --color-neutral-100: #eef1f5;
+  --color-neutral-200: #dde3ea;
+  --color-neutral-300: #c4cdd8;
+  --color-neutral-400: #8c99ab; /* decorative / borders only — not for text */
+  --color-neutral-500: #5d6b80; /* muted text: 5.4:1 on white */
+  --color-neutral-600: #4c5a6e;
+  --color-neutral-700: #36445a;
+  --color-neutral-800: #243145;
+  --color-neutral-900: #16202f; /* body text: 15:1 on neutral-50 */
+
+  /* Brand / primary action — teal. */
+  --color-brand-50: #e8f6f6;
+  --color-brand-100: #cdeced;
+  --color-brand-200: #9fd9db;
+  --color-brand-400: #3fb8b8; /* accents on navy: 7.3:1 */
+  --color-brand-500: #13939a;
+  --color-brand-600: #0b7a80; /* primary button bg, links: 5.1:1 with white */
+  --color-brand-700: #096268;
+  --color-brand-800: #0a4c51;
+
+  /* Semantic colours. Each `*-50` is a tinted surface, `*-700` the matching text. */
+  --color-success-50: #ecf7ef;
+  --color-success-200: #b5dfc1;
+  --color-success-600: #1e7a3c;
+  --color-success-700: #17602f;
+
+  --color-warning-50: #fdf5e6;
+  --color-warning-200: #f3d49a;
+  --color-warning-600: #9a5600;
+  --color-warning-700: #7a4400;
+
+  --color-danger-50: #fdeeee;
+  --color-danger-200: #f2bcbb;
+  --color-danger-600: #b42d2b;
+  --color-danger-700: #922220;
+
+  --color-info-50: #eef4fd;
+  --color-info-200: #bcd1f2;
+  --color-info-600: #2a5fb8;
+  --color-info-700: #214c94;
+
+  /* Typography — self-hosted IBM Plex (no third-party font CDN). */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* Radii — restrained, enterprise feel. */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+
+  /* Shadows — subtle; borders do most of the separation work. */
+  --shadow-xs: 0 1px 1px 0 rgb(13 26 43 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(13 26 43 / 0.06), 0 1px 1px -1px rgb(13 26 43 / 0.04);
+  --shadow-md: 0 4px 12px -2px rgb(13 26 43 / 0.1), 0 2px 4px -2px rgb(13 26 43 / 0.06);
+  --shadow-lg: 0 16px 40px -8px rgb(13 26 43 / 0.24);
+  --shadow-nav-active: inset 2px 0 0 0 var(--color-brand-400);
+
+  /* Layout sizes used by the shell. */
+  --spacing-sidebar: 15rem;
+  --spacing-sidebar-collapsed: 4rem;
+  --spacing-topbar: 3.5rem;
+}
+
+/* Focus ring — one consistent, high-visibility style for every control. */
+@utility focus-ring {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@utility focus-ring-inverse {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}

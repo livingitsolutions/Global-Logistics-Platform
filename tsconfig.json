@@ -1,0 +1,6 @@
+{
+  // Editor entry point. Type checking in CI uses the per-target projects:
+  // tsconfig.app.json (browser), tsconfig.server.json (functions/server),
+  // tsconfig.node.json (tooling) and tsconfig.test.json (tests).
+  "extends": "./tsconfig.test.json"
+}

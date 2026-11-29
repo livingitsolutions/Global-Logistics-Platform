@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Netlify local state
+.netlify/*
+!.netlify/results.md
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Editors / OS
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
