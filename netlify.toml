@@ -1,0 +1,64 @@
+# -----------------------------------------------------------------------------
+# LMOS — Netlify configuration (Sprint 0.1)
+# See docs/operations/DEVELOPMENT_WORKFLOW.md for the deployment model.
+# -----------------------------------------------------------------------------
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Local development: `netlify dev` proxies the Vite dev server and serves
+# functions, redirects and headers from this file.
+[dev]
+  command = "npx vite --port 5173 --strictPort"
+  targetPort = 5173
+  framework = "#custom"
+
+# --- Deploy-context separation ------------------------------------------------
+# Only PUBLIC, non-secret values belong here. Secrets are configured in the
+# Netlify UI with the appropriate scopes, never in this file.
+[context.production.environment]
+  VITE_APP_ENVIRONMENT = "production"
+
+[context.deploy-preview.environment]
+  VITE_APP_ENVIRONMENT = "preview"
+
+[context.branch-deploy.environment]
+  VITE_APP_ENVIRONMENT = "preview"
+
+# --- Routing -------------------------------------------------------------------
+# The API is served by netlify/functions/api.mts, which declares its own
+# `path = "/api/*"`; function paths are matched before this SPA fallback.
+# Every other path is handled by the client-side router (which renders its
+# own not-found page).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# --- Security headers ------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # CSP runs in REPORT-ONLY mode in Sprint 0.1: violations are logged in the
+    # browser console but nothing is blocked. Enforcement is planned once it
+    # has been verified against deploy previews (which inject Netlify tooling).
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+# Hashed build assets are immutable and can be cached for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
